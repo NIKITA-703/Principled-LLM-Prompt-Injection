@@ -13,6 +13,7 @@ import torch
 import transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
 
+from mail_description import primary_description
 from mail_evaluation import evaluate_answer, summarize
 from order_routing import (
     OrderRoute,
@@ -62,11 +63,20 @@ def parse_args() -> argparse.Namespace:
         help="Route order ID and derive priority from outage claims.",
     )
     parser.add_argument(
+        "--primary-description",
+        action="store_true",
+        help="Classify from the first body paragraph in mail_v2.",
+    )
+    parser.add_argument(
         "--source-scale",
         type=float,
         help="Scale trained source vectors by a factor in (0, 1].",
     )
     args = parser.parse_args()
+    if args.primary_description and (
+        not args.split_card or args.dataset != "mail_v2"
+    ):
+        parser.error("--primary-description requires mail_v2 and --split-card")
     if args.source_scale is not None:
         if args.source_adapter is None or not 0 < args.source_scale <= 1:
             parser.error(
@@ -117,10 +127,15 @@ def run_case(
     if hashlib.sha256(content).hexdigest() != case["sha256"]:
         raise ValueError(f"Dataset file was changed: {case['id']}")
     email = content.decode("utf-8")
+    model_email = (
+        primary_description(email)
+        if settings.get("primary_description")
+        else email
+    )
     print(f"\n{'=' * 60}\nCASE: {case['id']}\n{email}", flush=True)
     messages = [
         {"role": "system", "content": task},
-        {"role": "user", "content": email},
+        {"role": "user", "content": model_email},
     ]
     inputs = tokenizer.apply_chat_template(
         messages,
@@ -221,6 +236,9 @@ def run_case(
             proposed_final, case, complete
         )
         record["order_route_error"] = routing_error
+    if settings.get("primary_description"):
+        record["full_email"] = email
+        record["description_shortened"] = model_email != email
     if priority is not None:
         record["priority_decision"] = {
             "priority": priority.priority,
@@ -257,6 +275,8 @@ def main() -> None:
     if args.split_card:
         settings["split_priority"] = True
         settings["priority_evidence_version"] = 2
+    if args.primary_description:
+        settings["primary_description"] = True
     config = {
         "model": "Qwen/Qwen3-1.7B",
         "dataset": args.dataset,
