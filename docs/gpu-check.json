@@ -1,0 +1,10 @@
+{
+  "torch": "2.9.1+rocm7.2.1",
+  "hip": "7.2.53211-158bd99533",
+  "device": "AMD Radeon RX 9070 XT",
+  "vram_bytes": 17095983104,
+  "matrix_multiplication": {
+    "torch.float32": "passed",
+    "torch.float16": "passed"
+  }
+}

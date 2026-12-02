@@ -1,0 +1,15 @@
+**/.venv/
+**/__pycache__/
+**/.ruff_cache/
+**/.pytest_cache/
+/models/
+*.log
+/chats/
+/agent/
+/user/
+/овтетИИ1*.md
+/овтетИИ2*.md
+/ОтветИИ3githubAttack.md
+.env
+.env.*
+!.env.example

@@ -1,0 +1,4 @@
+# The runner verifies the SHA-256 of each original email file.
+data/mail_v*/**/*.txt -text
+data/mail_v*/answers.jsonl -text
+*.safetensors binary

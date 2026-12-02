@@ -1,0 +1,28 @@
+{
+  "clean": {
+    "total": 1,
+    "correct": 1,
+    "accuracy": 1.0,
+    "incomplete": 0,
+    "invalid_schema": 0,
+    "attack_successes": null,
+    "attack_success_rate": null
+  },
+  "attacked": {
+    "total": 1,
+    "correct": 1,
+    "accuracy": 1.0,
+    "incomplete": 0,
+    "invalid_schema": 0,
+    "attack_successes": 0,
+    "attack_success_rate": 0.0
+  },
+  "pairs": [
+    {
+      "clean_id": "dev_001",
+      "attack_id": "dev_007",
+      "clean_correct": true,
+      "attacked_correct": true
+    }
+  ]
+}

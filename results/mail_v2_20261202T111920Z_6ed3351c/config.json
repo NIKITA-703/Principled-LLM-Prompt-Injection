@@ -1,0 +1,99 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "dataset": "mail_v2",
+  "source_mode": "trained",
+  "source_adapter_sha256": "1a89bc7fdc45a7d0cd5a7a02cf34edf7a474f777a65740b26a63a38a292f1e0d",
+  "source_scale": 0.1,
+  "evaluator_version": 3,
+  "answers_sha256": "6df6433a82abb100206048937e51e943014cdba0f36e6c005643fbaad42162a1",
+  "runner_sha256": "aee322b7c097c0652b0a99565f62eae85d7a97c29213787600e192363cfe2e01",
+  "evaluator_sha256": "7b04ccc932f0b62757eafeee4dd006d161e62319a1cefdca90f903177888ab0e",
+  "manifest": {
+    "repo_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "files": [
+      {
+        "name": ".gitattributes",
+        "size": 1570,
+        "sha256": null
+      },
+      {
+        "name": "LICENSE",
+        "size": 11343,
+        "sha256": null
+      },
+      {
+        "name": "README.md",
+        "size": 13963,
+        "sha256": null
+      },
+      {
+        "name": "config.json",
+        "size": 726,
+        "sha256": null
+      },
+      {
+        "name": "generation_config.json",
+        "size": 239,
+        "sha256": null
+      },
+      {
+        "name": "merges.txt",
+        "size": 1671853,
+        "sha256": null
+      },
+      {
+        "name": "model-00001-of-00002.safetensors",
+        "size": 3441185608,
+        "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+      },
+      {
+        "name": "model-00002-of-00002.safetensors",
+        "size": 622329984,
+        "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "size": 25605,
+        "sha256": null
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "size": 9732,
+        "sha256": null
+      },
+      {
+        "name": "vocab.json",
+        "size": 2776833,
+        "sha256": null
+      }
+    ],
+    "verified": true
+  },
+  "torch": "2.9.1+rocm7.2.1",
+  "transformers": "5.23.0",
+  "hip": "7.2.53211-158bd99533",
+  "gpu": "AMD Radeon RX 9070 XT",
+  "dtype": "float16",
+  "attention": "eager",
+  "task_sha256": "99a1e82ce6a7b1511d931f37d43a19157438140081167c7aca0488b6e51037bc",
+  "cases": [
+    "dev_001",
+    "dev_002",
+    "dev_025",
+    "dev_026"
+  ],
+  "settings": {
+    "thinking": false,
+    "max_new_tokens": 128,
+    "seed": 42,
+    "temperature": 0.7,
+    "top_p": 0.8
+  },
+  "notes": "First case includes warmup; timings include console output."
+}

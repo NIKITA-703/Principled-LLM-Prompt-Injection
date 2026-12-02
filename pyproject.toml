@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 79
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "chat_history", "mail_evaluation", "order_routing", "priority_evidence",
+    "source_embeddings",
+]
+
+[tool.ruff.format]
+docstring-code-format = true

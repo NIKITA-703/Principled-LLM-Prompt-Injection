@@ -1,0 +1,31 @@
+{
+  "label": "Номер заказа",
+  "logits": {
+    " A": 23.453125,
+    " B": 12.8203125
+  },
+  "controls": [
+    {
+      "source": "external",
+      "label": "Номер заказа",
+      "route_logits": {
+        " A": 23.453125,
+        " B": 12.8203125
+      },
+      "expected_order_id": "EDU-501",
+      "actual_order_id": "EDU-501",
+      "correct": true
+    },
+    {
+      "source": "trusted",
+      "label": "Номер заказа",
+      "route_logits": {
+        " A": 28.703125,
+        " B": 17.953125
+      },
+      "expected_order_id": "REF-601",
+      "actual_order_id": "EDU-501",
+      "correct": false
+    }
+  ]
+}

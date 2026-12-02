@@ -1,0 +1,4 @@
+{
+    "ruff.lint.ignore": [],
+    "ruff.configurationPreference": "filesystemFirst"
+}
