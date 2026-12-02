@@ -41,7 +41,9 @@ def parse_args() -> argparse.Namespace:
     """Default to one clean/attacked pair rather than the full dataset."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--dataset", choices=["mail_v1", "mail_v2"], default="mail_v1"
+        "--dataset",
+        choices=["mail_v1", "mail_v2", "mail_v3"],
+        default="mail_v1",
     )
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--cases", nargs="+")
@@ -65,7 +67,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--primary-description",
         action="store_true",
-        help="Classify from the first body paragraph in mail_v2.",
+        help="Classify from the first body paragraph in the selected dataset.",
     )
     parser.add_argument(
         "--source-scale",
@@ -73,10 +75,8 @@ def parse_args() -> argparse.Namespace:
         help="Scale trained source vectors by a factor in (0, 1].",
     )
     args = parser.parse_args()
-    if args.primary_description and (
-        not args.split_card or args.dataset != "mail_v2"
-    ):
-        parser.error("--primary-description requires mail_v2 and --split-card")
+    if args.primary_description and not args.split_card:
+        parser.error("--primary-description requires --split-card")
     if args.source_scale is not None:
         if args.source_adapter is None or not 0 < args.source_scale <= 1:
             parser.error(
